@@ -1,0 +1,4 @@
+FROM nvcr.io/nvidia/tritonserver:25.08-py3
+
+ARG FAISS_VERSION
+RUN python3 -m pip install --no-cache-dir faiss-cpu==${FAISS_VERSION}
