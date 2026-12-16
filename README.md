@@ -11,8 +11,8 @@ Online:  Text → MiniLM (client) → HTTP FP32[384] → Triton / FAISS
          IDs → catalog.json → question titles
 ```
 
-Сервер содержит одну модель Python backend (`search`), которая при инициализации загружает индекс. Нейросеть на сервере не запускается. Поиск выполняется на CPU.
-
+Сервер содержит одну модель Python backend (`search`), которая при инициализации загружает индекс. Нейросеть на сервере не запускается. Поиск выполняется на CPU а не GPU, так как 100 тыс
+итераций.
 ## Данные и эмбеддинги
 
 - Датасет: [sentence-transformers/stackexchange-duplicates](https://huggingface.co/datasets/sentence-transformers/stackexchange-duplicates), конфигурация `title-title-pair`, split `train`.
